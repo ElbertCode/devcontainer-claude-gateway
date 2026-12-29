@@ -1,0 +1,44 @@
+{
+  "id": "claude-gateway",
+  "version": "1.0.0",
+  "name": "Claude Code via an LLM gateway",
+  "description": "Installs the Claude Code editor extension and points it at an LLM gateway. Reads the key with a command (by default from LLM_GATEWAY_KEY) and keeps chats in a volume.",
+  "options": {
+    "url": {
+      "type": "string",
+      "default": "http://localhost:4000",
+      "description": "Address of the LLM gateway, as seen from inside the container"
+    },
+    "keyCommand": {
+      "type": "string",
+      "default": "printenv LLM_GATEWAY_KEY",
+      "description": "Command that prints the gateway key"
+    }
+  },
+  "containerEnv": {
+    "CLAUDE_CONFIG_DIR": "/var/lib/claude-code",
+    "ANTHROPIC_MODEL": "default/coder",
+    "CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY": "1",
+    "CLAUDE_CODE_API_KEY_HELPER_TTL_MS": "5000",
+    "ENABLE_PROMPT_CACHING_1H": "1",
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+    "DISABLE_TELEMETRY": "1",
+    "DISABLE_ERROR_REPORTING": "1",
+    "DISABLE_FEEDBACK_COMMAND": "1",
+    "CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY": "1"
+  },
+  "mounts": [
+    {
+      "type": "volume",
+      "source": "claude-code-${devcontainerId}",
+      "target": "/var/lib/claude-code"
+    }
+  ],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "anthropic.claude-code"
+      ]
+    }
+  }
+}
